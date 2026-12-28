@@ -8,10 +8,15 @@ description = "My first post on this new blog built with Zola"
 # categories = ["General"]
 
 [extra]
-featured = true
 +++
 
 Welcome to my blog! This is my first post built with Zola, and I'm excited to share what I'm learning.
+I'm deliberately filling out a bit more here just so that I can view a much longer preview.
+I'm deliberately filling out a bit more here just so that I can view a much longer preview.
+I'm deliberately filling out a bit more here just so that I can view a much longer preview.
+I'm deliberately filling out a bit more here just so that I can view a much longer preview.
+I'm deliberately filling out a bit more here just so that I can view a much longer preview.
+
 
 <!-- more -->
 

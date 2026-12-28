@@ -1,8 +1,8 @@
 // Variables
-$primary-color: #2563eb;
+$primary-color: #800000;
 $text-color: #1f2937;
-$background: #ffffff;
-$border-color: #e5e7eb;
+$background: #F1E9D2;
+$border-color: #E1D9C2;
 $max-width: 800px;
 
 // Base styles
@@ -21,9 +21,8 @@ body {
 
 // Layout
 header {
-    border-bottom: 1px solid $border-color;
+    // border-bottom: 1px solid $border-color;
     padding: 1rem 0;
-
     nav {
         max-width: $max-width;
         margin: 0 auto;
@@ -39,7 +38,6 @@ header {
             &:hover {
                 color: $primary-color;
             }
-
             &:first-child {
                 font-weight: 700;
                 margin-right: auto;
@@ -55,39 +53,57 @@ main {
 }
 
 footer {
-    border-top: 1px solid $border-color;
+    // border-top: 1px solid $border-color;
     padding: 2rem 1rem;
     text-align: center;
     color: #6b7280;
     margin-top: 4rem;
 }
 
-// Blog styles
-.post-preview {
-    margin-bottom: 3rem;
+// index
+.featured-post {
+    border-radius: 7px;
+    border: 2px solid $border-color;
+    border-left: 5px solid $primary-color;
+    padding: 1rem;
+    position: relative;
 
-    h2 {
-        margin-bottom: 0.5rem;
+    .label {
+        color: $primary-color
+    }
 
-        a {
-            color: $text-color;
-            text-decoration: none;
-
-            &:hover {
-                color: $primary-color;
-            }
+    .title {
+        color: $text-color;
+        font-size: 1.5rem;
+        font-weight: 600;
+        display: block;
+        text-decoration: none;
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+        &:hover {
+            color: $primary-color;
         }
     }
+}
 
-    time {
-        color: #6b7280;
-        font-size: 0.9rem;
-    }
-
-    p {
-        margin: 1rem 0;
+.post-listing {
+    margin-top: 1rem;
+    // margin-bottom: 1rem;
+    border-top: 1px solid $border-color;
+    display: flex;
+    a {
+        text-decoration: none;
+        color: $text-color;
+        // font-weight: 500;
+        &:hover {
+            color: $primary-color;
+        }
     }
 }
+
 
 .blog-post {
     .post-content {

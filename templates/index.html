@@ -1,28 +1,39 @@
 {% extends "base.html" %}
 
-
 {% block content %}
-<div class="home">
-    <h1>Welcome to {{ config.title }}</h1>
-    <p class="intro">{{ config.description }}</p>
-
+<div>
     {% set blog_section = get_section(path="blog/_index.md") %}
     {% if blog_section.pages %}
-    <section class="recent-posts">
-        <h2>Recent Posts</h2>
-        <div class="posts">
-            {% for page in blog_section.pages[:5] %}
-            <article class="post-preview">
-                <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
-                <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
-                {% if page.description %}
-                <p>{{ page.description }}</p>
-                {% endif %}
-            </article>
-            {% endfor %}
+
+    <!-- featured post -->
+    {% set featured = blog_section.pages[0] %}
+    <div class="featured-post">
+            <span class="label">
+                LATEST &middot;
+                {{ featured.date | date(format="%d %b %Y") | upper }} &middot;
+                {{ featured.reading_time }} MIN
+            </span>
+
+
+            <a class="title" href ="{{ featured.permalink }}"> {{featured.title}}</a>
+            <!--<a href ="{{ featured.permalink }}" class="clickable-link">-->
+                <span class="excerpt">
+                    {{- featured.summary | safe -}}
+                </span>
+            </a>
+    </div>
+
+    <!-- posts list -->
+    <div class="posts">
+        {% for page in blog_section.pages[1:] %}
+        <div class="post-listing">
+            <a href="{{ page.permalink }}"><h4>
+                {{page.date | date(format="%b %d") | upper }}
+                {{ page.title }}
+            </h4></a>
         </div>
-        <a href="#" class="view-all">View all posts →</a>
-    </section>
+        {% endfor %}
+    </div>
     {% endif %}
-</div>
+</>
 {% endblock %}
