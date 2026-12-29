@@ -10,28 +10,49 @@
     <div class="featured-post">
             <span class="label">
                 LATEST &middot;
-                {{ featured.date | date(format="%d %b %Y") | upper }} &middot;
+                {{ featured.date | date(format="%Y %b %d") | upper }} &middot;
                 {{ featured.reading_time }} MIN
             </span>
 
-
             <a class="title" href ="{{ featured.permalink }}"> {{featured.title}}</a>
-            <!--<a href ="{{ featured.permalink }}" class="clickable-link">-->
                 <span class="excerpt">
                     {{- featured.summary | safe -}}
                 </span>
             </a>
+
+            <!--{% if featured.taxonomies.tags %}
+                <div class="tags">
+                    {% for tag in featured.taxonomies.tags %}
+                    <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
+                    {% endfor %}
+                </div>
+            {% endif %}-->
     </div>
 
     <!-- posts list -->
     <div class="posts">
-        {% for page in blog_section.pages[1:] %}
-        <div class="post-listing">
-            <a href="{{ page.permalink }}"><h4>
-                {{page.date | date(format="%b %d") | upper }}
-                {{ page.title }}
-            </h4></a>
-        </div>
+        {% set posts_by_year = blog_section.pages[1:] | group_by(attribute="year") %}
+        {% set_global years = [] %}
+        {% for year, ignored in posts_by_year %}
+            {% set_global years = [...years, year] %}
+        {% endfor %}
+        {% for year in years | sort | reverse %}
+            {% set posts = posts_by_year[year] %}
+            {% set num = posts | length %}
+            <div class="year-division">
+                <ul class="year-division">
+                    <li class="year">{{ year }}</li>
+                    <li class="meta" >POSTS: {{ num }}</li>
+                </ul>
+            </div>
+            {% for post in posts %}
+                <div class="post-listing">
+                    <a href="{{ post.permalink }}"><h4>
+                        {{ post.date | date(format="%b %d") | upper }}
+                        {{ post.title }}
+                    </h4></a>
+                </div>
+            {% endfor %}
         {% endfor %}
     </div>
     {% endif %}
