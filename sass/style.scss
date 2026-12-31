@@ -1,9 +1,12 @@
 // Variables
+// $primary-color: #008800;
 $primary-color: #780000;
 // $text-color: #1f2937;
 $text-color: #003049;
-$background: #FDF0D5;
-$background-raised: lighten($background,  2%);
+// $background: #FDF0D5;
+$background: #FFFFF6;
+
+$background-raised: darken($background,  1%);
 $border-color: #E1D9C2;
 $max-width: 800px;
 
@@ -15,10 +18,15 @@ $max-width: 800px;
 }
 
 body {
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: monospace;
     line-height: 1.6;
+    font-size: 1rem;
+    // font-weight: 400 700;
+    font-display: swap;
     color: $text-color;
     background: $background;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
 }
 
 // Layout
@@ -66,10 +74,11 @@ footer {
 }
 
 
-// index
+// the featured post defined in the index.html
 .featured-post {
     border-radius: 7px;
     border-left: 2px solid $primary-color;
+    border-right: 2px solid $primary-color;
     padding: 1rem;
     position: relative;
 
@@ -102,7 +111,7 @@ footer {
     }
 }
 
-
+// the list of posts defined in index.html page
 .posts {
     .year-division {
         ul {
@@ -141,30 +150,80 @@ footer {
    }
 }
 
-
-
-
+// a post on the
 .blog-post {
+    .date {
+            color: $primary-color;
+        }
+
     .post-content {
-        margin: 2rem 0;
+        margin: 1rem 0rem;
 
-        h2, h3 {
-            margin: 2rem 0 1rem;
+        h1, h2, h3, h4, h5, h6{
+            margin: 1rem 0rem;
         }
 
+        h4, h5, h6{
+            font-size: 1rem; // clamp h4, h5, h6 from extreme tinyness
+        }
         p {
-            margin: 1rem 0;
+            margin-bottom: 2rem;
         }
+
+        blockquote {
+            // default block quote settings
+            padding-left: 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 2px solid lighten(black, 40%);
+            border-right: 2px solid lighten(black, 40%);
+            border-radius: 5px;
+
+            // callouts are blockquotes with a class
+            // this should be a function, but I'm not going to learn sass functions yet
+            &.markdown-alert-note {
+                border-color: royalblue;
+                p { :first-child { color: royalblue; text-transform: uppercase; } }
+            }
+
+            &.markdown-alert-tip {
+                border-color: seagreen;
+                p { :first-child { color: seagreen; text-transform: uppercase; } }
+            }
+
+            &.markdown-alert-important {
+                border-color: rebeccapurple;
+                p { :first-child { color: rebeccapurple; text-transform: uppercase; } }
+            }
+
+            &.markdown-alert-warning {
+                border-color: darkorange;
+                p { :first-child { color: darkorange; text-transform: uppercase; } }
+            }
+
+            &.markdown-alert-caution {
+                border-color: firebrick;
+                p { :first-child { color: firebrick; text-transform: uppercase; } }
+            }
+        }
+
+        // list indentation, and margin rules
+        ul, li, ol { margin-left: 1rem; }       // indent lists
+        p + ul, p + ol { margin-top: -2rem; }   // remove margin between list following prose
+        ul + p, ol +p {margin-top: 1rem; }      // add margin between prose following a list
+
+
+
 
         code {
-            background: #f3f4f6;
+            background: $background-raised;
             padding: 0.2rem 0.4rem;
-            border-radius: 3px;
+            border: 1px solid $border-color;
             font-size: 0.9em;
         }
 
         pre {
-            background: #1f2937;
+            background: $background-raised;
+            border: 1px solid $border-color;
             color: #f3f4f6;
             padding: 1rem;
             border-radius: 5px;
@@ -173,6 +232,7 @@ footer {
             code {
                 background: none;
                 padding: 0;
+                border: none;
             }
         }
     }
@@ -201,14 +261,6 @@ footer {
     }
 }
 
-.pagination {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 3rem 0;
-    padding: 1rem 0;
-    border-top: 1px solid $border-color;
-}
 
 // Responsive
 @media (max-width: 768px) {

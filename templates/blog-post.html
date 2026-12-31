@@ -6,21 +6,20 @@
 {% block content %}
 <article class="blog-post">
     <header>
+        <span class="date">
+            {{ page.date | date(format="%Y %b %d") | upper }} &middot;
+            {{ page.reading_time }} MIN
+        </span>
         <h1>{{ page.title }}</h1>
-        <div class="post-meta">
-            <time datetime="{{ page.date }}">{{ page.date | date(format="%B %d, %Y") }}</time>
-            {% if page.extra.reading_time %}
-            <span>• {{ page.reading_time }} min read</span>
-            {% endif %}
-        </div>
-
-        <!--{% if page.taxonomies.tags %}
+        {% if page.taxonomies.tags %}
         <div class="tags">
             {% for tag in page.taxonomies.tags %}
-            <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">#{{ tag }}</a>
+            <a href="{{ get_taxonomy_url(kind="tags", name=tag) }}">
+                #{{ tag }}
+            </a>
             {% endfor %}
         </div>
-        {% endif %}-->
+        {% endif %}
     </header>
 
     <div class="post-content">
